@@ -3,5 +3,8 @@
   "version": "3.0.0",
   "scripts": {
     "start": "swa start ./src --api-location http://localhost:7071"
+  },
+  "devDependencies": {
+    "@azure/static-web-apps-cli": "^2.0.*"
   }
 }
