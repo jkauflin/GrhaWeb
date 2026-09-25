@@ -52,6 +52,8 @@
  *                  modal instead of a tab page
  * 2025-08-07 JJK   Added create new owner functionality
  * 2026-01-24 JJK   Removed Release Fee Interest (not used)
+ * 2026-09-24 JJK   Added display of Managed flag for new Payment Plan/
+ *                  Legal Collections indicator (and added to Property update)
  *============================================================================*/
 
 import {empty,showLoadingSpinner,checkFetchResponse,fetchApi} from '../../js/util.js';
@@ -78,6 +80,7 @@ var Property_State
 var Property_Zip
 var TotalDue
 //var UseEmail
+var Managed
 var Comments
 var updParcel_ID
 var updParcelLocation
@@ -156,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Property_Zip = document.getElementById("Property_Zip")
     TotalDue = document.getElementById("TotalDue")
     //UseEmail = document.getElementById("UseEmail")
+    Managed = document.getElementById("Managed")
     Comments = document.getElementById("Comments")
     updParcel_ID = document.getElementById("updParcel_ID")
     updParcelLocation = document.getElementById("updParcelLocation")
@@ -682,6 +686,7 @@ async function getHoaRec(parcelId) {
     Property_Zip.textContent = ""
     TotalDue.textContent = ""
     //UseEmail.checked = false
+    Managed.checked = false
     Comments.value = ""
 
     // Clear out the display tables for Owner and Assessment lists
@@ -731,6 +736,7 @@ function displayDetail() {
     Property_Zip.textContent = hoaRec.property.property_Zip
     TotalDue.textContent = "$"+hoaRec.totalDue
     //UseEmail.checked = hoaRec.property.useEmail
+    Managed.checked = hoaRec.property.managed
     Comments.value = hoaRec.property.comments
 
     displayDetailOwners()
