@@ -392,6 +392,8 @@ function formatDuesStatementResults(hoaRec) {
         if (hoaRec.totalDue > 0) {
             // Only offer online payment if total due is just the current assessment (i.e. prior year due needs to contact the Treasurer)
             //if (tempDuesAmt == hoaRec.totalDue) {
+            //console.log(">>> hoaRec.property.managed = "+hoaRec.property.managed)
+            if (hoaRec.property.managed != 1) {   
                 let i = document.createElement("i");
                 i.classList.add('fa','fa-usd','float-start','mr-1')
                 i.textContent = ' Click HERE to make payment online'
@@ -400,7 +402,7 @@ function formatDuesStatementResults(hoaRec) {
                 a.classList.add('btn','btn-success','m-2','link-tile')
                 a.appendChild(i)
                 payDues.appendChild(a)
-            //}
+            }
             payDuesInstructions.classList.add("mb-3")
             payDuesInstructions.innerHTML = hoaRec.paymentInstructions
         }

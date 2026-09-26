@@ -28,6 +28,7 @@ import {empty,showLoadingSpinner,checkFetchResponse,fetchApi} from '../../js/uti
 // Variables cached from the DOM
 var searchStr
 var searchButton
+var searchManagedButton
 var propertyListDisplayTbody
 var messageDisplay
 var isTouchDevice
@@ -36,12 +37,17 @@ const searchButtonHTML = '<i class="fa fa-search me-1"></i> Search'
 document.addEventListener('DOMContentLoaded', () => {
     searchStr = document.getElementById("searchStr")
     searchButton = document.getElementById("SearchButton")
+    searchManagedButton = document.getElementById("SearchManagedButton")
     propertyListDisplayTbody = document.getElementById("PropertyListDisplayTbody")
     messageDisplay = document.getElementById("SearchMessageDisplay")
     isTouchDevice = 'ontouchstart' in document.documentElement;
     searchButton.innerHTML = searchButtonHTML
 
     searchButton.addEventListener("click", function () {
+        getHoaPropertiesList()
+    })
+    searchManagedButton.addEventListener("click", function () {
+        searchStr.value = "Managed"
         getHoaPropertiesList()
     })
 
