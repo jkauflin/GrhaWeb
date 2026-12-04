@@ -67,6 +67,8 @@
  * 2025-08-06 JJK   Working on Dues Emails
  * 2025-09-11 JJK   Finished Dues Emails.  Working on Sales Upload
  * 2026-08-26 JJK   Added testParcelId to sendDuesNoticeEmails
+ * 2026-12-03 JJK   Removed button to check email list - button to show all
+ * 					emails should be sufficient.
 *============================================================================*/
 
 import {empty,showLoadingSpinner,checkFetchResponse,fetchApi} from '../../js/util.js';
@@ -348,7 +350,7 @@ function formatCommunicationsResults(communicationsList) {
 	button.setAttribute('type',"button")
 	button.setAttribute('role',"button")
 	button.classList.add('btn','btn-primary','btn-sm','mb-1','me-1','shadow-none','ShowDuesNoticeEmails')
-	button.innerHTML = '<i class="fa fa-envelope me-1"></i> Show ALL Emails'
+	button.innerHTML = '<i class="fa fa-envelope me-1"></i> Show Email status'
 	DuesNoticeEmailButtons.appendChild(button);
 
 	button = document.createElement("button")
@@ -358,12 +360,14 @@ function formatCommunicationsResults(communicationsList) {
 	button.innerHTML = '<i class="fa fa-envelope me-1"></i> Create NEW List'
 	DuesNoticeEmailButtons.appendChild(button);
 
+	/*
 	button = document.createElement("button")
 	button.setAttribute('type',"button")
 	button.setAttribute('role',"button")
 	button.classList.add('btn','btn-success','btn-sm','mb-1','me-1','shadow-none','CheckDuesNoticeEmails')
 	button.innerHTML = '<i class="fa fa-envelope me-1"></i> Check List'
 	DuesNoticeEmailButtons.appendChild(button);
+	*/
 
 	button = document.createElement("button")
 	button.setAttribute('type',"button")
