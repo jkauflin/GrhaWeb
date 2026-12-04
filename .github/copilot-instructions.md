@@ -1,31 +1,30 @@
 # Project Overview
 
-There are two repository projects that comprise the web application for the homeowners association.  They are hosted under Azure cloud and are using Microsoft technologies.  One is the frontend static web application (SWA), and the other is the backend API functions for database access, document uploads, and email notifications.  This document describes the structure, libraries, frameworks, coding standards, UI guidelines, and backend API functions.
+There are two repository projects that comprise the web application for the homeowners association.  They are hosted under Azure cloud and use Microsoft technologies.  One of the projects is the frontend static web application (SWA), and the other is the backend API functions for database access, document uploads, and email notifications.  This document describes the structure, libraries, frameworks, coding standards, UI guidelines, and backend API functions.
 
-The SWA project (GrhaWeb) is a single page application (SPA) that contains a main public page under /src, an admin page under /src/admin, and a database page for the treasurer under /src/hoadb.  It provides public information about the homeowners association, allows users to pay their dues through paypal, allows an admin to update web information and upload documents, and provides a database for the treasurer to manage property, member, and financial records.
+The SWA project (GrhaWeb) is a single page application (SPA) that contains a main public page under /src, an admin page under /src/admin, and a database application page for the treasurer under /src/hoadb.  It provides public information about the homeowners association, allows users to pay their dues through paypal, allows an admin to update web information and upload documents, and provides a database for the treasurer to manage property, member, and financial records.  The web application uses cloudflare DNS for domain name resolution, and is hosted on Azure Static Web Apps.  The frontend is written using Bootstrap 5, Font Awesome 4, and JavaScript ES6+ modules.  It uses the Fetch API to call the backend API functions for database access, document uploads, and email notifications.
 
-The backend API project (grhaWebFunctions) is a set of Azure Functions that provide endpoints for the frontend to access the database, upload documents, and send email notifications.  It uses Cosmos DB for data storage, Azure storage for file uploads, and Azure Event Grid for queued processing tasks such as sending emails.  The backend API is written in C# and uses .NET 8 isolated process.
+The backend API project (grhaWebFunctions) is a set of Azure Functions that provide endpoints for the frontend to access the database, upload documents, and send email notifications.  It uses Cosmos DB for data document storage, Azure blob storage for file uploads, and Azure Event Grid for queued processing tasks such as sending emails.  The backend API is written in C# and uses .NET 8 isolated process.
 
+## Folder Structure for SWA Project
 
-cloudflare DNS  
+- `/src`: Contains the source code for the public frontend.
+- `/src/admin`: Contains the source code for the admin page.
+- `/src/hoadb`: Contains the source code for the database application page for the treasurer.
 
+## Folder Structure for Backend API Project
 
-## Folder Structure
-
-- `/src`: Contains the source code for the frontend.
 - `/api`: Contains the source code for the backend C# Azure functions API.
 - `/api/Model`: Contains the data models for the backend API.
 - `/api/HoaDbCommon.cs`: Contains common code for the HOA database API.
-- `/src/admin`: Contains the source code for the admin page.
-- `/src/hoadb`: Contains the source code for the database page for the treasurer.
 
 ## Libraries and Frameworks
 
-The frontend is an azure static web app written using:
+The frontend is an azure static web SPA app written using:
 
 -  Bootstrap 5, including tab navigation, modals, and forms.
 -  Font Awesome 4 for icons.
--  JavaScript (ES6+) modules (.mjs files)
+-  JavaScript (ES6+) modules (.mjs files) running vanilla JavaScript in the browser.
 
 The backend is written using:
 - C# with Azure Functions for serverless API endpoints.
@@ -33,8 +32,8 @@ The backend is written using:
 - Uses Azure Functions HTTP triggers for API endpoints in WebApi.cs which makes calls to functions in HoaDbCommon.cs to handle database operations, and other common processing tasks.
 - Uses Azure Functions Timer triggers for scheduled tasks.
 - Used Azure Event Grid for queued processing tasks such as sending emails.
-- Cosmos DB for data storage.
-- Azure storage for file uploads and static content.
+- Cosmos DB for data document storage.
+- Azure Blob Storage for file uploads and static content.
 
 Local development uses:
 - Azure Static Web Apps CLI for running the frontend locally.
